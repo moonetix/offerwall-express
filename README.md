@@ -60,7 +60,7 @@ Sign in at `/login`, confirm the age check, and the Earn page shows the offerwal
 | --- | --- |
 | `MOONETIX_APP_ID` | Dashboard, Offerwalls, your offerwall, Integration |
 | `MOONETIX_LINK_SALT` | Same section: the link hash salt. Signs offerwall links. |
-| `MOONETIX_POSTBACK_KEY` | Postback page: the postback secret key. Signs postbacks. |
+| `MOONETIX_POSTBACK_KEY` | Your offerwall, Postback: the postback secret key. Signs postbacks. |
 | `SESSION_SECRET` | Any long random string. Signs the demo session cookie. |
 | `PORT` | Optional, default `3000`. |
 | `HOST` | Optional, default `127.0.0.1`. Keep it on loopback behind your reverse proxy. |
@@ -69,7 +69,7 @@ Sign in at `/login`, confirm the age check, and the Earn page shows the offerwal
 
 The first four are required. If one is missing, `npm start` exits with `Set MOONETIX_APP_ID, ... in .env or the environment.`
 
-Postback URL for the Postback page of your dashboard:
+Postback URL for the Postback section of your offerwall:
 
 ```text
 https://yoursite.com/moonetix/postback?tx={transaction_id}&user={user_id}&reward={reward}&status={status}&event={event_id}&payout={payout}&offer={offer_name}&hash={hash}
@@ -142,9 +142,9 @@ npx github:moonetix/postback-tester --preset moonetix \
 
 ## Test it with Moonetix
 
-1. Deploy behind https and save the postback URL on the Postback page.
+1. Deploy behind https and save the postback URL in the Postback section of your offerwall.
 2. In Offerwalls, your offerwall, Integration, open Check a link. Type user ID `1` into Test a link and compare it with `GET /api/offerwall-link` for that user. They must match character for character.
-3. Click **Send a test postback** with status 1, then with status 2. Expect 200 and `Test postback: hash OK, nothing credited`. Test transaction IDs start with `test_` and are never credited. The Postback page has the same button.
+3. Click **Send a test postback** with status 1, then with status 2. Expect 200 and `Test postback: hash OK, nothing credited`. Test transaction IDs start with `test_` and are never credited. The Postback section has the same button.
 4. Reports, Postbacks lists every attempt with your server's status code.
 5. Check the offerwall from a home or mobile connection. VPNs, proxies, Tor and data center networks get a block page.
 
